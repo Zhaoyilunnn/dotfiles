@@ -19,3 +19,26 @@
 - Search recursively across the entire archive, including every device, application, and session history, and all hidden files and directories whose names start with `.`. Do not limit the search to the current project's or current device's sessions.
 - Use `rg --hidden --no-ignore` for content searches and `rg --files --hidden --no-ignore` to discover files, or equivalent commands that include hidden and ignored entries. Narrow results by the user's topic or time range, then read the relevant records for context.
 - Support the answer with the source file paths and session identifiers or timestamps when available. If the archive is unavailable or no matching records are found, say so explicitly; do not invent recollections.
+
+## 数学表达式
+
+在终端回复中，数学表达式优先使用可读的 Unicode 纯文本。
+避免输出 LaTeX 命令和公式定界符。
+复杂公式拆成多行，并解释符号。
+生成论文或文档时仍使用标准 LaTeX。
+
+## 使用研究文献库
+
+当用户要求查找已收录论文、回溯阅读记录、收录论文或导出引用时，使用 WSL 下的文献库 `/mnt/d/Research/Library`（Windows 对应 `D:/Research/Library`）。先读库内的 `AGENTS.md` 和 `2026-11-21-library-guide.md`，分类 ID 查 `taxonomy.json`。从其他目录操作时，使用 CLI 的绝对路径，必要时通过 `PAPERLIB_HOME` 指定库根目录。
+
+```bash
+paperlib_root=/mnt/d/Research/Library
+python3 "$paperlib_root/tools/paperlib" search '论文题名或关键词'
+python3 "$paperlib_root/tools/paperlib" show '<paper-id>'
+python3 "$paperlib_root/tools/paperlib" add '<DOI、arXiv 编号或论文链接>' --topic '<方向 ID>'
+python3 "$paperlib_root/tools/paperlib" download '<paper-id>'
+python3 "$paperlib_root/tools/paperlib" export --topic '<方向 ID>' --strict --out '<输出路径>.bib'
+python3 "$paperlib_root/tools/paperlib" validate --evidence
+```
+
+用标题、DOI 或 arXiv 编号搜索，再用搜索结果中的作品 ID 查看详情。收录前核对论文身份，分类不明时放入 `inbox`。批量收录用 `add --input <清单路径>`，PDF 按需下载。项目引用用 `export --project <项目清单> --strict --out <输出路径>` 导出。更新时保留已有作品 ID、引用键和阅读笔记。按实际依据记录阅读状态，打开或下载记录可作为回溯线索。库路径不可用时，向用户确认库的位置。
