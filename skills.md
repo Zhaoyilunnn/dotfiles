@@ -17,6 +17,17 @@ This is the source list for third-party skills I use globally. The skill files a
 
 After installing, use `npx skills ls -g` to confirm that Archify is tracked by the CLI.
 
+## I Have ADHD
+
+- Source: https://github.com/ayghri/i-have-adhd
+- Skill: `i-have-adhd`
+- Purpose: Make coding agent responses easier to scan by leading with the answer and keeping supporting details brief.
+- Install for Codex:
+
+  ```bash
+  npx skills add ayghri/i-have-adhd --skill i-have-adhd --agent codex --global --yes
+  ```
+
 ## Greptile skills
 
 - Source: https://github.com/greptileai/skills
