@@ -40,3 +40,26 @@ After installing, use `npx skills ls -g` to confirm that Archify is tracked by t
   npx skills add greptileai/skills --skill cli-review --agent codex --global --yes
   npx skills add greptileai/skills --skill greploop --agent codex --global --yes
   ```
+
+## Anti-Defensive Writing
+
+- Source: https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill
+- Skills: `anti-defensive-writing` (Chinese), `anti-defensive-writing-en` (English)
+- Purpose: Revise academic papers to reduce defensive phrasing and organize claims and experiments around supporting evidence.
+- Install for Codex:
+
+  ```bash
+  npx skills add Adkid-Zephyr/anti-defensive-writing-Skill --skill anti-defensive-writing --agent codex --global --yes
+  npx skills add Adkid-Zephyr/anti-defensive-writing-Skill --skill anti-defensive-writing-en --agent codex --global --yes
+  ```
+
+## ASD-STE100
+
+- Source: https://github.com/danyuchn/asd-ste100-skill
+- Skill: `asd-ste100`
+- Purpose: Rewrite ambiguous English instructions, tool descriptions, and technical prose using Simplified Technical English principles while preserving meaning.
+- Install for Codex:
+
+  ```bash
+  npx skills add danyuchn/asd-ste100-skill --skill asd-ste100 --agent codex --global --yes
+  ```
