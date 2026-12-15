@@ -1,6 +1,6 @@
 ---
 name: paper-reading-four-questions
-description: "Use when the user asks to read a paper, produce a paper note, summarize one paper at a time, or compare papers under four fixed questions: what problem it solves, why the problem matters, how it solves it, and why it is better than prior work. Especially useful for systems, architecture, accelerator, memory, chip, and LLM inference papers when the output should be concise, structured, and readable in Chinese."
+description: "Use only for reading, summarizing, comparing, or taking notes on original research papers (原创研究论文). Do not use for review papers, surveys, systematic reviews, or meta-analyses (综述类论文). Structure concise Chinese notes around four questions: What problem does the paper solve? Why does it matter? How does the proposed approach work? What advantages does it offer over prior work?"
 ---
 
 # Paper Reading Four Questions
