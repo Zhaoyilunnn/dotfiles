@@ -25,7 +25,7 @@ chezmoi init --apply git@github.com:Zhaoyilunnn/dotfiles.git
 ## What is managed
 
 - `~/.config/nvim` (exact)
-- `~/.codex/AGENTS.md` (global conversation history guidance)
+- `~/.codex/AGENTS.md` (global guidance for conversation history, writing, diagrams, slide layout, math and the research library)
 - `~/.codex/skills/inspect-pac-proxy`
 - `~/.codex/skills/paper-reading-four-questions`
 - `~/.codex/skills/technical-english-polish`
