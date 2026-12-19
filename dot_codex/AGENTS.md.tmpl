@@ -1,11 +1,9 @@
-{{- $historyDir := "" -}}
-{{- if hasKey . "sessionHistoryDir" -}}
-{{- $historyDir = .sessionHistoryDir -}}
-{{- else if eq .chezmoi.os "linux" -}}
-{{- if contains "microsoft" (lower .chezmoi.kernel.osrelease) -}}
-{{- $historyDir = "/mnt/d/Personal/buddy-history" -}}
+{{- $historyDir := get . "sessionHistoryDir" -}}
+{{- $config := joinPath .chezmoi.homeDir ".config/buddy/config.toml" -}}
+{{- if and (not $historyDir) (stat $config) -}}
+{{- $historyDir = get (get (include $config | fromToml) "sync" | default dict) "path" -}}
 {{- end -}}
-{{- end -}}
+{{- $library := get . "paperlibHome" | default (env "PAPERLIB_HOME") -}}
 # Global Codex Instructions
 
 ## Reviewing conversation history
@@ -60,10 +58,10 @@
 
 ## 使用研究文献库
 
-当用户要求查找已收录论文、回溯阅读记录、收录论文或导出引用时，使用 WSL 下的文献库 `/mnt/d/Research/Library`（Windows 对应 `D:/Research/Library`）。先读库内的 `AGENTS.md` 和 `2026-11-21-library-guide.md`，分类 ID 查 `taxonomy.json`。从其他目录操作时，使用 CLI 的绝对路径，必要时通过 `PAPERLIB_HOME` 指定库根目录。
+当用户要求查找已收录论文、回溯阅读记录、收录论文或导出引用时，{{ if $library }}使用文献库 `{{ $library }}`。{{ else }}先确认本机文献库路径，并将其设为 `PAPERLIB_HOME`。{{ end }}先读库内的 `AGENTS.md` 和 `2026-11-21-library-guide.md`，分类 ID 查 `taxonomy.json`。从其他目录操作时，使用 CLI 的绝对路径，必要时通过 `PAPERLIB_HOME` 指定库根目录。
 
 ```bash
-paperlib_root=/mnt/d/Research/Library
+paperlib_root={{ if $library }}{{ $library | squote }}{{ else }}"${PAPERLIB_HOME:?Set PAPERLIB_HOME first}"{{ end }}
 python3 "$paperlib_root/tools/paperlib" search '论文题名或关键词'
 python3 "$paperlib_root/tools/paperlib" show '<paper-id>'
 python3 "$paperlib_root/tools/paperlib" add '<DOI、arXiv 编号或论文链接>' --topic '<方向 ID>'

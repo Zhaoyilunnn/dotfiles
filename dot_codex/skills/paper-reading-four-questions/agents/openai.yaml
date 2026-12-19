@@ -1,4 +1,0 @@
-interface:
-  display_name: "Paper Reading Four Questions"
-  short_description: "Analyze original research papers with four questions."
-  default_prompt: "Use $paper-reading-four-questions to write a structured note on this original research paper."
