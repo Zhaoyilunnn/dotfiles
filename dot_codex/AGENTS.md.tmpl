@@ -71,3 +71,11 @@ python3 "$paperlib_root/tools/paperlib" validate --evidence
 ```
 
 用标题、DOI 或 arXiv 编号搜索，再用搜索结果中的作品 ID 查看详情。收录前核对论文身份，分类不明时放入 `inbox`。批量收录用 `add --input <清单路径>`，PDF 按需下载。项目引用用 `export --project <项目清单> --strict --out <输出路径>` 导出。更新时保留已有作品 ID、引用键和阅读笔记。按实际依据记录阅读状态，打开或下载记录可作为回溯线索。库路径不可用时，向用户确认库的位置。
+{{- if and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)) }}
+
+## WSL 中的 agent 远程控制服务
+
+- 配置或排查 agent 远程控制时，先核对服务进程的代理环境。systemd 用户服务可能没有继承终端代理。即使服务显示 active，OAuth 刷新和远程连接仍可能超时。
+- {{ if get . "wslProxy" }}本机 chezmoi 配置的 HTTP 代理为 `{{ .wslProxy }}`。{{ end }}使用 mirrored 网络时，可从 WSL 访问 Windows 上的 v2rayN 本地代理。先核实监听端口，用日志中报错的域名对比直连和代理连通性。若只有代理可用，且该服务支持代理环境变量，参考 `~/.config/systemd/user/antigravity-cli-daemon.service.d/90-proxy.conf`，给目标服务单独配置 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY`，保留本地回环地址直连。
+- 经授权修改后，执行 `systemctl --user daemon-reload` 并重启目标服务。检查新进程的代理变量、认证结果和远程通道状态。agy 可在 `~/.gemini/antigravity-cli/log/cli-*.log` 的最新日志中查找 `Connection status: Connected`。
+{{- end }}

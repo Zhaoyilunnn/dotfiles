@@ -1,2 +1,8 @@
 README.md
 bootstrap.sh
+{{ $proxy := get . "wslProxy" }}
+{{ if not (and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)) $proxy) }}
+.config/systemd
+{{ else if not (regexMatch "^http://[a-zA-Z0-9.-]+:[0-9]{1,5}$" $proxy) }}
+{{ fail "Set wslProxy to an HTTP proxy URL such as http://127.0.0.1:10808" }}
+{{ end }}

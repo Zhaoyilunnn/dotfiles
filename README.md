@@ -1,8 +1,9 @@
 # dotfiles
 
-Chezmoi manages Neovim (`~/.config/nvim`, exact) and global Codex instructions
-(`~/.codex/AGENTS.md`). [Buddy](https://github.com/Zhaoyilunnn/guarded-buddy)
-manages shared skills separately.
+Chezmoi manages Neovim (`~/.config/nvim`, exact), global Codex instructions
+(`~/.codex/AGENTS.md`) and optional WSL service proxies.
+[Buddy](https://github.com/Zhaoyilunnn/guarded-buddy) manages shared skills.
+Keep its optional profile `AGENTS.md` unset so only chezmoi writes the Codex file.
 
 ```sh
 # With Buddy installed and the shared folder available
@@ -18,7 +19,19 @@ machine-specific values with `chezmoi edit-config`.
 [data]
 sessionHistoryDir = "/path/to/buddy-history"
 paperlibHome = "/path/to/library"
+# Optional on WSL. Use the address reachable from this distribution.
+wslProxy = "http://127.0.0.1:10808"
 ```
 
 After changing local paths, run `chezmoi diff` and `chezmoi apply`.
 Start a new Codex session to load the updated instructions.
+
+On WSL, setting `wslProxy` adds a `90-proxy.conf` drop-in under
+`~/.config/systemd/user/` for `antigravity-cli-daemon.service` and
+`lark-channel-bridge.bot.codex.service`. Use an HTTP proxy without credentials.
+Both services bypass the proxy for loopback addresses. The Lark bridge also
+bypasses it for `.feishu.cn`. The service units remain local.
+
+When the drop-ins change, run `systemctl --user daemon-reload` and restart
+the affected services when convenient. Unsetting `wslProxy` leaves existing
+files in place. Remove those two drop-ins explicitly to disable the proxy.
