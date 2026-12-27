@@ -18,6 +18,12 @@
 - Use `rg --hidden --no-ignore` for content searches and `rg --files --hidden --no-ignore` to discover files, or equivalent commands that include hidden and ignored entries. Narrow results by the user's topic or time range, then read the relevant records for context.
 - Support the answer with the source file paths and session identifiers or timestamps when available. If the archive is unavailable or no matching records are found, say so explicitly; do not invent recollections.
 
+## 全局技能管理
+
+- 安装全局技能前，先检查是否已有同名技能。第三方技能统一用 Skills CLI 安装和更新，使用 `~/.agents/skills` 下的共享版本，避免在 `~/.codex/skills` 重复安装。
+- 使用 Buddy 时，第三方技能通过 `buddy capture --npx` 核对来源，自定义技能由 Buddy 管理快照。chezmoi 管理全局 `AGENTS.md` 和系统配置，技能文件交给各自的管理工具。
+- 安装或迁移后，运行 `buddy doctor` 和 `buddy init --check` 检查重复副本。清理前比较实际路径和内容，保留本地修改，备份放在技能目录之外。
+
 ## 语言、图片与版式
 
 以下是默认偏好。当前任务有明确要求时，按本次要求执行。

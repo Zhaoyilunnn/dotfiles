@@ -35,3 +35,14 @@ bypasses it for `.feishu.cn`. The service units remain local.
 When the drop-ins change, run `systemctl --user daemon-reload` and restart
 the affected services when convenient. Unsetting `wslProxy` leaves existing
 files in place. Remove those two drop-ins explicitly to disable the proxy.
+
+## Shared skills
+
+Install third-party skills once with Skills CLI in `~/.agents/skills`.
+Use Buddy snapshots for custom skills. When a source changes, review
+`buddy capture --npx` before recording it with `buddy capture --npx --write`.
+
+Run `buddy doctor` and `buddy init --check` after migrations. If an older
+Codex installation left a separate copy in `~/.codex/skills`, compare both
+directories and back up any local edits outside the skill roots. Links to
+the same directory are safe to keep.
