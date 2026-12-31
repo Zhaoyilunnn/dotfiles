@@ -1,7 +1,10 @@
 # dotfiles
 
 Chezmoi manages Neovim (`~/.config/nvim`, exact), global Codex instructions
-(`~/.codex/AGENTS.md`) and optional WSL service proxies.
+(`~/.codex/AGENTS.md`), Codex memory settings and optional WSL service proxies.
+The Codex configuration modifier requires Python 3.11 or later. It enables
+local memories, generation and recall while preserving machine-specific settings.
+Memory files stay on each machine.
 [Buddy](https://github.com/Zhaoyilunnn/guarded-buddy) manages shared skills.
 Keep its optional profile `AGENTS.md` unset so only chezmoi writes the Codex file.
 

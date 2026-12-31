@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Enable Codex memory without copying machine-local settings."""
+import re
+import sys
+import tomllib
+
+source = sys.stdin.read()
+expected = tomllib.loads(source)
+lines = source.splitlines(keepends=True)
+for section, keys in {"features": ["memories"], "memories": ["generate_memories", "use_memories"]}.items():
+    header = re.compile(r"^\s*\[" + section + r"\]\s*(?:#.*)?$")
+    start = next((i + 1 for i, line in enumerate(lines) if header.match(line)), None)
+    if start is None:
+        if lines:
+            lines.append("\n")
+        lines.append(f"[{section}]\n")
+        start = len(lines)
+    end = next((i for i in range(start, len(lines)) if lines[i].lstrip().startswith("[")), len(lines))
+    missing = []
+    for key in keys:
+        expected.setdefault(section, {})[key] = True
+        pattern = re.compile(r"^(\s*" + key + r"\s*=\s*)(true|false)\b")
+        for i in range(start, end):
+            if pattern.match(lines[i]):
+                lines[i] = pattern.sub(r"\g<1>true", lines[i])
+                break
+        else:
+            missing.append(f"{key} = true\n")
+    if missing and not lines[start - 1].endswith("\n"):
+        lines[start - 1] += "\n"
+    lines[start:start] = missing
+
+result = "".join(lines)
+if tomllib.loads(result) != expected:
+    sys.exit("Unexpected Codex config change")
+sys.stdout.write(result)
