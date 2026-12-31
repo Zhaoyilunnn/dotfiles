@@ -18,6 +18,10 @@
 - Use `rg --hidden --no-ignore` for content searches and `rg --files --hidden --no-ignore` to discover files, or equivalent commands that include hidden and ignored entries. Narrow results by the user's topic or time range, then read the relevant records for context.
 - Support the answer with the source file paths and session identifiers or timestamps when available. If the archive is unavailable or no matching records are found, say so explicitly; do not invent recollections.
 
+## chezmoi
+
+- 用户说“用 chezmoi 管理好”时，默认将相关改动纳入 chezmoi，应用到本机并验证，然后提交并推送到 dotfiles 远端仓库。用户明确要求仅在本地修改或暂不推送时，按当次要求执行。
+
 ## 全局技能管理
 
 - 安装全局技能前，先检查是否已有同名技能。第三方技能统一用 Skills CLI 安装和更新，使用 `~/.agents/skills` 下的共享版本，避免在 `~/.codex/skills` 重复安装。
