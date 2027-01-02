@@ -27,7 +27,7 @@
 ## 全局技能管理
 
 - 安装全局技能前，先检查是否已有同名技能。第三方技能统一用 Skills CLI 安装和更新，使用 `~/.agents/skills` 下的共享版本，避免在 `~/.codex/skills` 重复安装。
-- 使用 Buddy 时，第三方技能通过 `buddy capture --npx` 核对来源，自定义技能由 Buddy 管理快照。chezmoi 管理全局 `AGENTS.md` 和系统配置，技能文件交给各自的管理工具。
+- 使用 `buddy sync` 双向同步技能并归档会话和记忆。第三方技能通过 `buddy import --npx` 核对来源，自定义技能由 Buddy 管理快照。只同步技能用 `buddy sync --skills`，预览加 `--dry-run`。chezmoi 管理全局 `AGENTS.md` 和系统配置，技能文件交给各自的管理工具。
 - 安装或迁移后，运行 `buddy doctor` 和 `buddy init --check` 检查重复副本。清理前比较实际路径和内容，保留本地修改，备份放在技能目录之外。
 
 ## 多 Agent 协作与子终端管理

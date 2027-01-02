@@ -42,8 +42,9 @@ files in place. Remove those two drop-ins explicitly to disable the proxy.
 ## Shared skills
 
 Install third-party skills once with Skills CLI in `~/.agents/skills`.
-Use Buddy snapshots for custom skills. When a source changes, review
-`buddy capture --npx` before recording it with `buddy capture --npx --write`.
+Use Buddy snapshots for custom skills. Review global sources with
+`buddy import --npx`. Preview changes with `buddy sync --dry-run`, then run
+`buddy sync` on each device. Use `buddy sync --skills` to skip history.
 
 Run `buddy doctor` and `buddy init --check` after migrations. If an older
 Codex installation left a separate copy in `~/.codex/skills`, compare both
